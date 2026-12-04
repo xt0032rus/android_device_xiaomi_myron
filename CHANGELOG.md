@@ -2,6 +2,47 @@
 
 [English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md)
 
+## 2026-12-04 — Bluetooth, kernel hardening and audio settings
+
+These changes are committed in the development trees. A new ROM/kernel build and
+post-installation hardware tests have not been performed for this update.
+
+### Bluetooth calls
+
+- Removed unsupported APTX_PLUS selection from the SoundWire and SLIMbus codec interfaces, completing the earlier SoundWire-only repair. Both tables retain `MIHC=14` and `NO_CODEC=15` (`sm8850-modules`: `55bae831b819`).
+- This targets the codec-ID mismatch associated with SCO startup failures and DSP assertions. Resolution of call noise and hangs still requires a rebuilt kernel and device testing.
+
+### Kernel, display and device trees
+
+- Restored the stock MCA boost-source ordering for OTG, wireless and reverse charging (`sm8850`: `473a3aa0e0c2`).
+- Hardened MiTEE parameter limits, supplicant error handling, memory/task cleanup and worker failure recovery (`sm8850`: `496d036905c3`).
+- Removed the unused USB audio QSRAM probe dependency (`sm8850`: `0f5b34b421d7`).
+- Added P11U doze suspend HBM/LBM command handling and aligned the four panel variants with OS4.0.8. The driver and DT changes must be used together (`sm8850-modules`: `6e1024ddea12`; `sm8850-devicetrees`: `2d966c656621`).
+- Moved normal Wi-Fi wake interrupt messages to debug level (`sm8850-modules`: `a2483f5dc741`).
+- Restored stock Wi-Fi RF clock and MSI-X settings (`sm8850-devicetrees`: `fe0de3705ff7`).
+- Added the modem BCL cooling endpoint and aligned DMIC drive strength and flash limits with stock (`sm8850-devicetrees`: `28b0297b422f`, `342e297518b7`).
+
+### USB webcam and Google apps
+
+- SystemUI now queries UVC gadget support through UsbService. Removed its direct vendor-property SELinux grant to satisfy neverallow checks. These are paired changes (`frameworks/base`: `2be0b5b658be`; `sm8850-common`: `a9eccb56b28c`).
+- Saved the Google app selection, optional communications suite/AI Core, associated overlays and Google dialer/SMS/gallery defaults (`vendor/pixel/gms`: `309f8009007d`).
+
+### LunarisDolby
+
+- Bundled the offline AutoEQ catalogue and moved catalogue refresh into the background (`374b208`).
+- Added saved device profile management and deferred reset for disconnected devices (`8fa251f`).
+- Added optional graphic-EQ headroom protection while retaining the requested curve (`8d8108b`).
+- Added validated full settings backup and restore (`2c0a602`).
+- The Dolby commits above are in `vendor/lunaris/dolby` and were already committed before this update.
+
+### Validation
+
+- Host C checks passed for the codec IDs and mixer labels. All four modified Bluetooth files match the final contents of Xiaomi upstream commit `00d51b1`.
+- Earlier source/host checks covered MiTEE error paths, DSI command-table alignment, DT compilation and 144 selected stock panel property values. UVC policy checks also passed during development.
+- Whitespace checks passed; the added Google app module definitions exist and the overlay XML parses.
+- These checks do not establish device runtime stability. Bluetooth call quality, AOD transitions and the other kernel/DT changes need testing after rebuilding.
+- Linux 6.18 migration is a separate experimental project and is not included in this 6.12 update.
+
 ## 2026-12-01 — Development summary
 
 Project Infinity-X for Redmi K90 Pro Max / POCO F8 Ultra (`myron`).
