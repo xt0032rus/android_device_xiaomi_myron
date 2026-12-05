@@ -2,6 +2,32 @@
 
 [English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md)
 
+## 2026-12-05 — Bluetooth restoration, wireless charging and translations
+
+### Bluetooth
+
+- Restored the Myron primary audio routes from lolipuru `lineage-24.0`, including hardware A2DP codec encodings and SCO call routes (`myron`: `5e388c5`).
+- Restored upstream Bluetooth properties, advanced transport, XPAN defaults and `nv_mac` groups. Removed local property overrides, the unused common primary audio configuration and custom Bluetooth MAC/offload SELinux rules (`sm8850-common`: `4716b17`).
+- Bluetooth kernel drivers and DT already match the selected upstream references. Stock OS4.0.8 audio libraries and firmware were retained; this does not reproduce an older proprietary firmware stack.
+
+### Codec2 and wireless charging
+
+- Declared Codec2 AIDL V2 in the vendor manifest and added an idempotent extraction fixup matching the stock service dependency (`device sm8850-common`: `9bcd387`; `vendor sm8850-common`: `34ff5fc`).
+- Updated SC96281 initialization for Myron's default pinctrl and separate Hall inputs. Fixed RX interrupt flag collection, probe error propagation, IRQ/work initialization and managed cleanup (`sm8850`: `772dc6bc609e`).
+- Changed the MCA wireless interrupt queue to process events in arrival order (`sm8850`: `9ecffb93f728`).
+
+### LunarisDolby
+
+- Completed coverage of 333 interface strings across 21 languages, localized profile overlays, added app language selection and enabled RTL layout (`vendor/lunaris/dolby`: `5a3476e`).
+- Preserved existing English/Russian resources and manual translations. New machine-assisted translations require native-speaker review.
+
+### Validation
+
+- Bluetooth property and XML comparisons, route reference checks and host SELinux policy/context checks passed. Policy checks used adjusted existing expanded build input.
+- Codec2 extraction tests and an isolated VINTF compatibility check passed. SC96281/FIFO host tests passed with ASan/UBSan; kernel checkpatch reported no errors or warnings.
+- Localization coverage, format checks, AAPT2 resource compilation and resource-only linking passed. Working-tree whitespace checks passed.
+- No ROM/kernel build or installation was performed for this update. Bluetooth music, incoming calls, bidirectional call audio and wireless charging require device testing after rebuilding. Saved persistent properties may override new ROM defaults.
+
 ## 2026-12-04 — Bluetooth, kernel hardening and audio settings
 
 These changes are committed in the development trees. A new ROM/kernel build and
