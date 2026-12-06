@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: Apache-2.0
+
+runtime_resource_overlay {
+    name: "UpdaterMyronGAppsOverlay",
+    device_specific: true,
+    manifest: "AndroidManifest.xml",
+    resource_dirs: ["common/res", "gapps/res"],
+}
+
+runtime_resource_overlay {
+    name: "UpdaterMyronVanillaOverlay",
+    device_specific: true,
+    manifest: "AndroidManifest.xml",
+    resource_dirs: ["common/res", "vanilla/res"],
+}

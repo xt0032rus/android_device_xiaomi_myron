@@ -32,6 +32,15 @@ TARGET_DISABLE_EPPE := true
 INFINITY_MAINTAINER := xt0032rus
 WITH_GAPPS := true
 
+# Independent OTA feeds for the maintainer's unofficial builds.
+ifneq ($(INFINITY_BUILD_TYPE),OFFICIAL)
+ifeq ($(WITH_GAPPS),true)
+PRODUCT_PACKAGES += UpdaterMyronGAppsOverlay
+else
+PRODUCT_PACKAGES += UpdaterMyronVanillaOverlay
+endif
+endif
+
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="myron-user 17 CP2A.260605.016 OS4.0.8.0.XPMCNXM release-keys" \
     BuildFingerprint=Redmi/myron/miproduct:17/CP2A.260605.016/OS4.0.8.0.XPMCNXM:user/release-keys \
