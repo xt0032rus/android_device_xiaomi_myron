@@ -11,6 +11,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # MiuiCamera is supplied by the device; omit the common Aperture package.
 PRODUCT_NO_CAMERA := true
 
+# Honor the selected variant before common product configuration is inherited.
+WITH_GAPPS ?= true
+
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 
@@ -30,7 +33,6 @@ TARGET_HAS_UDFPS := true
 TARGET_DISABLE_EPPE := true
 
 INFINITY_MAINTAINER := xt0032rus
-WITH_GAPPS := true
 
 # Independent OTA feeds for the maintainer's unofficial builds.
 ifneq ($(INFINITY_BUILD_TYPE),OFFICIAL)
