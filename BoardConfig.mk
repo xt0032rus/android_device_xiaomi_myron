@@ -26,6 +26,7 @@ BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD += \
     xiaomi_touch.ko \
     qts.ko \
     focaltech_touch_3683.ko
+
 BOOT_KERNEL_MODULES += \
     xiaomi_touch.ko \
     qts.ko \
@@ -41,5 +42,6 @@ VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
 # Inherit from the proprietary version
 include vendor/xiaomi/myron/BoardConfigVendor.mk
+
 # Dolby Atmos
 include vendor/lunaris/dolby/BoardConfigDolby.mk
