@@ -8,6 +8,12 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
+# Keep Infinity version metadata populated when the lunch environment does not
+# export INFINITY_BUILD.
+ifeq ($(strip $(INFINITY_BUILD)),)
+INFINITY_BUILD := $(patsubst infinity_%,%,$(TARGET_PRODUCT))
+endif
+
 # MiuiCamera is supplied by the device; omit the common Aperture package.
 PRODUCT_NO_CAMERA := true
 
@@ -16,6 +22,9 @@ WITH_GAPPS ?= true
 
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/infinity/config/common_full_phone.mk)
+
+# Android generates ro.infinity.device from the product device name.
+PRODUCT_PRODUCT_PROPERTIES := $(filter-out ro.infinity.device=%,$(PRODUCT_PRODUCT_PROPERTIES))
 
 # Inherit from myron device.
 $(call inherit-product, device/xiaomi/myron/device.mk)
