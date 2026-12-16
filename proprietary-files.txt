@@ -261,7 +261,6 @@ odm/etc/camera/cameraopt_reservemem.json
 odm/etc/camera/cameraopt_vendor.json
 odm/etc/camera/cameraopt.json
 odm/etc/camera/camerascene.json
-odm/etc/camera/camxoverridesettings.txt
 odm/etc/camera/cls_scene.minn
 odm/etc/camera/colorfix.minn
 odm/etc/camera/com.xiaomi.dcal.w_01.t4_03.golden
@@ -582,8 +581,6 @@ odm/etc/camera/xiaomi/chiofflinesetting.json
 odm/etc/camera/xiaomi/cinelook.json
 odm/etc/camera/xiaomi/cinematic.json
 odm/etc/camera/xiaomi/DSACSettings.json
-odm/etc/camera/xiaomi/dualbokehpreview.json
-odm/etc/camera/xiaomi/dualbokehsnapshot.json
 odm/etc/camera/xiaomi/ecoenginevendorstreamconfig.json
 odm/etc/camera/xiaomi/EcoInfo.json
 odm/etc/camera/xiaomi/EcoInfoDynamic.json
@@ -603,11 +600,8 @@ odm/etc/camera/xiaomi/frontsimplevideo.json
 odm/etc/camera/xiaomi/frontsinglesnapshot.json
 odm/etc/camera/xiaomi/frontsupernightsnapshot.json
 odm/etc/camera/xiaomi/idcardsnapshot.json
-odm/etc/camera/xiaomi/leicasnapshot.json
 odm/etc/camera/xiaomi/longexposurepreview.json
-odm/etc/camera/xiaomi/manualpreview.json
 odm/etc/camera/xiaomi/manualrawsnapshot.json
-odm/etc/camera/xiaomi/manualsnapshot.json
 odm/etc/camera/xiaomi/manualultrarawsnapshot.json
 odm/etc/camera/xiaomi/MiExif.json
 odm/etc/camera/xiaomi/miuicamerayuv2heic.json
@@ -615,7 +609,6 @@ odm/etc/camera/xiaomi/miuicamerayuv2jpeg.json
 odm/etc/camera/xiaomi/miviphotographerconfig.json
 odm/etc/camera/xiaomi/mivisettings.json
 odm/etc/camera/xiaomi/mivistreamformat.json
-odm/etc/camera/xiaomi/mivivendorstreamconfig.json
 odm/etc/camera/xiaomi/normalsnapshot.json
 odm/etc/camera/xiaomi/offlinelivephoto.json
 odm/etc/camera/xiaomi/overridesettings.json
@@ -627,10 +620,7 @@ odm/etc/camera/xiaomi/rearmagicwandvideo.json
 odm/etc/camera/xiaomi/rearsimplevideo.json
 odm/etc/camera/xiaomi/rearsimplevideowitheis.json
 odm/etc/camera/xiaomi/rearsupernightsnapshot.json
-odm/etc/camera/xiaomi/satburstsnapshot.json
-odm/etc/camera/xiaomi/satpreview.json
 odm/etc/camera/xiaomi/satsettings.json
-odm/etc/camera/xiaomi/satsnapshot.json
 odm/etc/camera/xiaomi/sdksnapshot.json
 odm/etc/camera/xiaomi/settings.json
 odm/etc/camera/xiaomi/simplepreview.json
