@@ -19,16 +19,20 @@ TARGET_SCREEN_DENSITY := 520
 # Device-specific modules
 BOARD_VENDOR_KERNEL_MODULES_LOAD += \
     tfa98xx_dlkm.ko \
+    nxp-nci.ko \
+    sc96281_comp.ko \
     focaltech_touch_3683.ko
 
 # The recovery ramdisk must bring up the touch controller before /odm is mounted.
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD += \
     xiaomi_touch.ko \
     qts.ko \
+    sc96281_comp.ko \
     focaltech_touch_3683.ko
 BOOT_KERNEL_MODULES += \
     xiaomi_touch.ko \
     qts.ko \
+    sc96281_comp.ko \
     focaltech_touch_3683.ko
 
 TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/configs/properties/system_ext.prop
