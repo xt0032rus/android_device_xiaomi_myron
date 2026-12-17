@@ -436,6 +436,8 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'odm/etc/camera/camxoverridesettings.txt': blob_fixup()
+        .call(blob_fixup_camx_4k120, need_tmp_dir=False),
     'odm/lib64/libmialgoengine_custom.so': blob_fixup()
         .sig_replace('20 01 48 7A 21 02 02 54 00 E4 00 6F', '20 01 48 7A 1F 20 03 D5 00 E4 00 6F'),
     'odm/lib64/libmicamera_adapter.so': blob_fixup()
