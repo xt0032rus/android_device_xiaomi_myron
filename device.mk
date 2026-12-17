@@ -35,14 +35,9 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator-V1-ndk.vendor \
     vendor.qti.hardware.camera.offlinecamera-V2-ndk.vendor
 
-# NXP StrongBox and Weaver
-PRODUCT_SOONG_NAMESPACES += \
-    hardware/nxp/keymint/generic \
-    hardware/nxp/weaver/generic
-
-PRODUCT_PACKAGES += \
-    android.hardware.security.keymint3-service.strongbox.nxp \
-    android.hardware.weaver-service.nxp
+# NXP StrongBox
+PRODUCT_SOONG_NAMESPACES += hardware/nxp/keymint/generic
+PRODUCT_PACKAGES += android.hardware.security.keymint3-service.strongbox.nxp
 
 # Properties
 PRODUCT_COPY_FILES += \
