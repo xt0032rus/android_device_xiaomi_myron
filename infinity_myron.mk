@@ -20,6 +20,8 @@ PRODUCT_NO_CAMERA := true
 # Honor the selected variant before common product configuration is inherited.
 WITH_GAPPS ?= true
 
+TARGET_PROVIDES_FACE_UNLOCK_HAL := true
+
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 
