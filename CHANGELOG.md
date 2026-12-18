@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md)
 
+## 2026-12-19 — Charging thermal updates
+
+- Ported K90PM MCA thermal level and sysfs fixes, the optional closed-loop temperature cutoff, and the charging thermal failsafe with 100W SIC support.
+- Original author NullCode1337 retained in `sm8850` commits `2cd306d3834b`, `3db38f116e9a` and `78f355b52fb5`. Local thermal bounds checks were retained.
+- Clang syntax checking passed for the thermal source using prepared ARM64 headers. Full kernel build and charging tests on the device remain pending.
+
 ## 2026-12-18 — Dolby, eSIM and kernel charging fixes
 
 ### Audio and eSIM
