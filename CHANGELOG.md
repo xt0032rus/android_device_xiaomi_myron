@@ -2,6 +2,50 @@
 
 [English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md)
 
+## 2026-12-18 — Camera, audio, kernel 6.12 and device integration
+
+This summary covers the active changes since the December 5 entry. Reverted
+NXP Weaver/StrongBox and aconfigd experiments are excluded from the feature list.
+
+### Camera and display
+
+- Updated OS4 camera blobs and adapted Leica UltraRAW and stylization fixups from lolipuru. Added device-side camera configuration handling and recovery access for the camera device (`myron`: `e488e64`; `myron-miuicamera`: `f184692`, `00f7bfc`; vendor: `9796ab9`).
+- Added CamX 4K120 EIS settings and extraction fixups. These require camera testing on the device (`myron`: `8749ee6`, `7e91fc4`; vendor: `8423783`).
+- Integrated Novatek VisDisplay service, settings and Myron panel tuning/firmware. Removed a duplicate Novatek NDK definition (`sm8850-common`: `d978fa2`, `fc20217`; `myron`: `8749ee6`).
+- Enabled screen-off fingerprint resources and system bar burn-in protection. Added the Secure Element overlay for the vendor HAL (`myron`: `526d2a5`).
+
+### Audio and settings
+
+- Added MiSound and expanded XiaomiParts with Bose modes, per-output EQ and tuning controls. Preserved LunarisDolby and coordinated DAP ownership so MiSound does not compete for its control when LunarisDolby is installed (`sm8850-common`: `e037ba6`, `88e61e2`, `864a37c`).
+- Ported Myron audio/Dolby tuning from K90PM and selected device Dolby configuration (`myron`: `8749ee6`; vendor: `245bd3d`).
+- Gated eSIM controls on advertised eUICC support, removed the hardcoded global radio region and selected market/radio settings by hardware SKU (`sm8850-common`: `6907f1e`, `9a428b5`; `myron`: `04118b4`).
+- Added Xiaomi haptic feedback customization and virtual input key mappings (`myron`: `1761c8f`; `sm8850-common`: `ad82051`).
+
+### Power, sensors and recovery
+
+- Switched to Lineage libperfmgr with SM8850 power hints. Updated AVB/AOD/FOD handling and service restart behavior. Added Power HAL access to WALT/KGSL and removed the duplicate power service SELinux context (`sm8850-common`: `f10cb44`, `82b79ef`, `864a37c`).
+- Fixed sensor callback ownership and batching state, added recovery touch dependencies and selected the device face HAL. Added touchscreen film/glove models and device NFC/charger module selection (`myron`: `9c24a6f`, `832681a`, `d093b8f`).
+- Updated battery model selection to handle missing regional data, haptic brake error handling, MiTEE interrupted waits and the kernel Clang selection. Fixed stale FOD gesture state and declared the CNSS2 pinctrl soft dependency (`sm8850`, `sm8850-modules`).
+
+### Kernel
+
+- Merged Android Common Linux **6.12.122** into the Myron GKI tree (`common`: `585e482953209`).
+- Ported BORE, ADIOS, BBRv3, VPNHide, NTSync, IPC namespace support and Unicode fixes from K90PM. Ported associated performance changes (`2fd553e3fefd3`).
+- Corrected merge artifacts in KVM, F2FS, Virtio, memory control, Bluetooth and IPv6. Minimized GKI defconfig for Kleaf and removed stale pKVM slot accounting (`6c93a7000beba`, `72664caac0b40`, `27321b6f8ecd6`).
+- Disabled SYSVIPC to meet FCM 202504 requirements. Some container workloads may require it (`36916b125122e`).
+
+### Updates and packaging
+
+- Added separate unofficial GApps/Vanilla OTA channels and Updater overlays. Preserved official channel selection (`myron`: `1b2dadf`, `ce96db6`).
+- Fixed duplicate Infinity device properties, selected media profiles by target variant, exposed QCOM Wi-Fi Soong namespaces and moved Myron-only modules to the device tree (`myron`: `28fc55a`; `sm8850-common`: `52c86cf`, `f48ad8a`, `9219e31`).
+
+### Validation and limitations
+
+- NXP Weaver and StrongBox integration were removed after device issues. Existing credential behavior still needs device verification.
+- WFD public library hashes largely matched the local files. The existing sensor safeguards were retained.
+- Source and whitespace checks were performed during the fixes. No ROM/kernel build was started for this changelog. Audio routing, fingerprint unlock, camera modes, power behavior and kernel stability require testing on the device.
+- The temporary aconfigd release override was removed and is not included in this update.
+
 ## 2026-12-05 — Bluetooth restoration, wireless charging and translations
 
 ### Bluetooth
