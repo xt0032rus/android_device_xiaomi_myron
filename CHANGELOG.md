@@ -2,6 +2,24 @@
 
 [English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md)
 
+## 2026-12-18 — Dolby, eSIM and kernel charging fixes
+
+### Audio and eSIM
+
+- Retained LunarisDolby and removed the MiSound, EarpieceEQ and ViPER4Android integrations from the device trees (`myron`: `e4b6253`, `sm8850-common`: `de16036`).
+- Updated Dolby 5.1/7.1 subwoofer downmix coefficients (`9350b7b`).
+- Hide the eUICC feature declaration on CN devices (`ro.boot.hwc=CN`). Other regions retain the existing eSIM configuration (`c8a51e8`).
+
+### Kernel
+
+- Updated MCA wireless charging startup and added the optional connector protection strategy. The new strategy defaults to disabled unless enabled by the device tree (`sm8850`: `969dd51a8ba8`).
+- Fixed MiTEE device tree node reference cleanup and improved error logging (`sm8850`: `6d6248461021`).
+
+### Validation
+
+- Dolby XML, whitespace checks and the Myron system_ext SELinux policy build passed.
+- Bazel failed before module compilation because of an undeclared host C++ header. Kernel compilation and device tests remain pending, including charging, eSIM and Dolby playback.
+
 ## 2026-12-18 — Camera, audio, kernel 6.12 and device integration
 
 This summary covers the active changes since the December 5 entry. Reverted
