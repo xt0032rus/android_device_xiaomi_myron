@@ -45,6 +45,9 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/properties/system_ext_GL.prop:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/system_ext_GL.prop
 
 # eUICC
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/init.myron.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.myron.rc
+
 PRODUCT_PACKAGES += \
     XiaomiEuicc \
     XiaomiEsimSwitcherResMyron
