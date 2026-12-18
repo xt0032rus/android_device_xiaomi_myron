@@ -84,6 +84,7 @@ PRODUCT_PACKAGES += \
 $(call inherit-product, vendor/xiaomi/myron/myron-vendor.mk)
 
 # Dolby Atmos
+PRODUCT_ODM_PROPERTIES += ro.vendor.dolby.dap_bypassed_on_tiny_volume=false
 $(call inherit-product, vendor/lunaris/dolby/dolby.mk)
 
 ifeq ($(TARGET_USES_NOVATEK_VISDISPLAY),true)
