@@ -76,6 +76,7 @@ PRODUCT_PACKAGES += \
     SettingsOverlayMyron \
     SettingsProviderOverlayMyron \
     SystemUIResMyron \
+    SecureElementResMyron \
     EuiccResMyron \
     WifiOverlayMyron
 
