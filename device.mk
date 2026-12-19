@@ -86,6 +86,19 @@ PRODUCT_PACKAGES += \
 # Get non-open-source specific aspects
 $(call inherit-product, vendor/xiaomi/myron/myron-vendor.mk)
 
+# MiSound and Bose speaker processing
+PRODUCT_ODM_PROPERTIES += \
+    ro.vendor.audio.bose.effect.enable=true \
+    persist.vendor.audio.supereffect.enable=true \
+    vendor.audio.effect_policy.support=true \
+    persist.vendor.audio.cinema.support=true \
+    vendor.audio.mute.delay.us=50000 \
+    vendor.audio.unmute.delay.us=300000 \
+    vendor.audio.start.boost=true \
+    persist.vendor.audio.spf_restart=true \
+    ro.vendor.audio.hifi.config=13 \
+    ro.vendor.audio.clean_speaker=true
+
 # Dolby Atmos
 PRODUCT_ODM_PROPERTIES += ro.vendor.dolby.dap_bypassed_on_tiny_volume=false
 $(call inherit-product, vendor/lunaris/dolby/dolby.mk)
