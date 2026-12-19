@@ -44,6 +44,11 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/properties/system_ext_CN.prop:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/system_ext_CN.prop \
     $(LOCAL_PATH)/configs/properties/system_ext_GL.prop:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/system_ext_GL.prop
 
+# MiFace provides the AIDL face HAL. Declare the framework feature separately
+# because TARGET_PROVIDES_FACE_UNLOCK_HAL skips the generic FaceUnlock package.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.biometrics.face.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/android.hardware.biometrics.face.xml
+
 # eUICC
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init.myron.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.myron.rc
