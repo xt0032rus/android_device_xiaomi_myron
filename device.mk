@@ -6,9 +6,6 @@
 #
 
 # Inherit from sm8650-common
-# Enable the Novatek D2 display enhancement service and settings.
-TARGET_USES_NOVATEK_VISDISPLAY := true
-
 $(call inherit-product, device/xiaomi/sm8850-common/common.mk)
 
 # Recovery touch processing uses these libraries before vendor is mounted.
