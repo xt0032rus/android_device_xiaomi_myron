@@ -31,7 +31,9 @@ PRODUCT_PACKAGES += libqti-perfd-client
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/odm/resourcemanager_canoe_mtp.xml:$(TARGET_COPY_OUT_ODM)/etc/audio/sku_canoe/resourcemanager_canoe_mtp.xml \
     $(LOCAL_PATH)/configs/audio/resourcemanager_canoe_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_canoe/resourcemanager_canoe_mtp.xml \
-    $(LOCAL_PATH)/configs/audio/audio_module_config_primary.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/audio_module_config_primary.xml
+    $(LOCAL_PATH)/configs/audio/audio_module_config_primary.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/audio_module_config_primary.xml \
+    $(LOCAL_PATH)/configs/audio/odm/dax-default.xml:$(TARGET_COPY_OUT_ODM)/etc/dolby/dax-default.xml \
+    $(LOCAL_PATH)/configs/audio/odm/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml
 
 # Camera
 PRODUCT_PACKAGES += \
@@ -105,6 +107,9 @@ PRODUCT_ODM_PROPERTIES += \
     ro.vendor.audio.hifi.config=13 \
     ro.vendor.audio.clean_speaker=true
 
+# Dolby Atmos
+PRODUCT_ODM_PROPERTIES += ro.vendor.dolby.dap_bypassed_on_tiny_volume=false
+$(call inherit-product, vendor/lunaris/dolby/dolby.mk)
 
 ifeq ($(TARGET_USES_NOVATEK_VISDISPLAY),true)
 # Novatek D2 DQE & firmware
