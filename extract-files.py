@@ -435,9 +435,104 @@ lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
 }
 
+def blob_fixup_chi_torch_shdr_guard(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    *args,
+    **kwargs,
+):
+    """Guard ExtensionModule::IsSHDRPreviewCaptureUsecase against invalid camera IDs.
+
+    CamX::HAL3Module::SubmitRequestForTorch calls OverrideProcessRequest with
+    logicalCameraId = -1 (0xFFFFFFFF). Without a bounds check,
+    IsSHDRPreviewCaptureUsecase reads past ExtensionModule and crashes the
+    camera provider with SIGSEGV.
+    """
+    sig = bytes.fromhex(
+        '3f2303d5'  # paciasp
+        'ff8301d1'  # sub sp, sp, #0x60
+        'fd7b01a9'  # stp x29, x30, [sp, #0x10]
+        'f91300f9'  # str x25, [sp, #0x20]
+        'f85f03a9'  # stp x24, x23, [sp, #0x30]
+        'f65704a9'  # stp x22, x21, [sp, #0x40]
+        'f44f05a9'  # stp x20, x19, [sp, #0x50]
+        'fd430091'  # add x29, sp, #0x10
+        'f403012a'  # mov w20, w1
+        'f50300aa'  # mov x21, x0
+    )
+
+    with open(file_path, 'rb') as f:
+        data = bytearray(f.read())
+
+    if data.count(sig) != 1:
+        raise ValueError(
+            f'{file_path}: expected 1 IsSHDRPreviewCaptureUsecase signature, '
+            f'found {data.count(sig)}'
+        )
+
+    func_off = data.index(sig)
+    patch_off = func_off + 4
+    resume_off = func_off + 8
+
+    e_phoff = struct.unpack_from('<Q', data, 32)[0]
+    e_phentsize = struct.unpack_from('<H', data, 54)[0]
+    e_phnum = struct.unpack_from('<H', data, 56)[0]
+
+    rx_ph = None
+    for i in range(e_phnum):
+        ph = e_phoff + i * e_phentsize
+        p_type, p_flags, p_offset, _p_vaddr, _p_paddr, p_filesz, p_memsz, p_align = (
+            struct.unpack_from('<IIQQQQQQ', data, ph)
+        )
+        if p_type == 1 and p_flags == 5:
+            rx_ph = (ph, p_offset, p_filesz, p_memsz, p_align)
+            break
+
+    if rx_ph is None:
+        raise ValueError(f'{file_path}: RX PT_LOAD segment not found')
+
+    ph, p_offset, p_filesz, p_memsz, p_align = rx_ph
+    cave_off = (p_offset + p_filesz + 15) & ~15
+    page_end = (p_offset + p_filesz + p_align - 1) & ~(p_align - 1)
+    stub_size = 28
+
+    if cave_off + stub_size > page_end or any(data[cave_off : cave_off + stub_size]):
+        raise ValueError(f'{file_path}: insufficient zero padding in RX segment')
+
+    def enc_b(pc: int, target: int) -> int:
+        off = target - pc
+        assert off % 4 == 0 and -(1 << 27) <= off < (1 << 27)
+        return 0x14000000 | ((off >> 2) & 0x03FFFFFF)
+
+    stub = struct.pack(
+        '<7I',
+        0x71003C3F,                        # cmp  w1, #0xf
+        0x54000068,                        # b.hi +0x0c (return 0)
+        0xD10183FF,                        # sub  sp, sp, #0x60
+        enc_b(cave_off + 12, resume_off),  # b    func_off + 8
+        0x2A1F03E0,                        # mov  w0, wzr
+        0xD50323BF,                        # autiasp
+        0xD65F03C0,                        # ret
+    )
+
+    data[cave_off : cave_off + stub_size] = stub
+    struct.pack_into('<I', data, patch_off, enc_b(patch_off, cave_off))
+
+    new_sz = (cave_off + stub_size) - p_offset
+    if new_sz > p_filesz:
+        struct.pack_into('<Q', data, ph + 32, new_sz)
+        struct.pack_into('<Q', data, ph + 40, max(p_memsz, new_sz))
+
+    with open(file_path, 'wb') as f:
+        f.write(data)
+
+
 blob_fixups: blob_fixups_user_type = {
     'odm/etc/camera/camxoverridesettings.txt': blob_fixup()
         .call(blob_fixup_camx_4k120, need_tmp_dir=False),
+    'odm/lib64/hw/com.qti.chi.override.so': blob_fixup()
+        .call(blob_fixup_chi_torch_shdr_guard, need_tmp_dir=False),
     'odm/lib64/libmialgoengine_custom.so': blob_fixup()
         .sig_replace('20 01 48 7A 21 02 02 54 00 E4 00 6F', '20 01 48 7A 1F 20 03 D5 00 E4 00 6F'),
     'odm/lib64/libmicamera_adapter.so': blob_fixup()
