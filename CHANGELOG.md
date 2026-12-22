@@ -2,6 +2,14 @@
 
 [English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md)
 
+## 2026-12-21 — Audio and XiaomiParts integration
+
+- Restored LunarisDolby Atmos, AIDL DMS and device DAX tuning while retaining MiSound and Dolby Vision.
+- Added ViPER4Android-Miuix 2.1.2.3 and the ViPERFX_RE 2.1.2 AIDL driver. Prebuilts live in the vendor tree, with audio routing and SELinux integration in sm8850-common.
+- Consolidated MiSound, ThermalScene and VisDisplay into XiaomiParts.
+- Moved the Novatek display service prebuilts to vendor and kept d2_qservice_ctl sources in sm8850-common. Moved the power extension to configs/power.
+- Module builds and SELinux checks passed. Device testing of the merged services remains pending.
+
 ## 2026-12-19 — Charging thermal updates
 
 - Ported K90PM MCA thermal level and sysfs fixes, the optional closed-loop temperature cutoff, and the charging thermal failsafe with 100W SIC support.

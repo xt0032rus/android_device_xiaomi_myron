@@ -2,6 +2,14 @@
 
 [English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md)
 
+## 2026-12-21 — Аудио и интеграция XiaomiParts
+
+- Восстановлены LunarisDolby Atmos, AIDL DMS и настройки DAX для устройства. MiSound и Dolby Vision сохранены.
+- Добавлены ViPER4Android-Miuix 2.1.2.3 и AIDL-драйвер ViPERFX_RE 2.1.2. Готовые файлы находятся в vendor, аудиоконфигурация и SELinux — в sm8850-common.
+- MiSound, ThermalScene и VisDisplay объединены с XiaomiParts.
+- Готовый сервис Novatek перенесён в vendor, исходники d2_qservice_ctl оставлены в sm8850-common. Расширение питания перенесено в configs/power.
+- Сборка модулей и проверки SELinux прошли. Работа объединённых служб на телефоне пока не проверена.
+
 ## 2026-12-19 — Обновление терморегулирования зарядки
 
 - Перенесены исправления уровней thermal и sysfs MCA, опциональный регулятор температуры с обратной связью и аварийная защита зарядки с поддержкой 100W SIC.
