@@ -94,8 +94,15 @@ PRODUCT_PACKAGES += \
 # Get non-open-source specific aspects
 $(call inherit-product, vendor/xiaomi/myron/myron-vendor.mk)
 
+# Bose audio policy and its scenario registry
+PRODUCT_PACKAGES += libaudiopolicymanagercustom
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/audio/audio_effects_config.json:$(TARGET_COPY_OUT_ODM)/etc/audio/audio_effects_config.json \
+    $(LOCAL_PATH)/configs/audio/audio_app_registry.xml:$(TARGET_COPY_OUT_ODM)/etc/audio/audio_app_registry.xml
+
 # MiSound and Bose speaker processing
 PRODUCT_ODM_PROPERTIES += \
+    ro.audio.spatializer_enabled=true \
     ro.vendor.audio.bose.effect.enable=true \
     persist.vendor.audio.supereffect.enable=true \
     vendor.audio.effect_policy.support=true \
@@ -108,6 +115,7 @@ PRODUCT_ODM_PROPERTIES += \
     ro.vendor.audio.clean_speaker=true
 
 # Dolby Atmos
+PRODUCT_SYSTEM_PROPERTIES += persist.sys.xiaomi.audio_engine=0
 PRODUCT_ODM_PROPERTIES += ro.vendor.dolby.dap_bypassed_on_tiny_volume=false
 $(call inherit-product, vendor/lunaris/dolby/dolby.mk)
 
