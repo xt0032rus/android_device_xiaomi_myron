@@ -2,6 +2,35 @@
 
 [English](CHANGELOG.md) · [Русский](CHANGELOG.ru.md)
 
+## 2026-12-23 — Audio engines, boot diagnostics and build fixes
+
+### Audio and XiaomiParts
+
+- Added the Bose scenario policy manager from lolipuru and integrated it with MiSound. Installed Myron's Bose policy and scenario configuration.
+- Added audio engine selection for Dolby, ViPER and combined processing. AudioFlinger now enforces the selected mode.
+- Improved LunarisDolby effect state tracking and service recovery. Fixed deferred effect parameter block sizing and reply validation in AudioFlinger and the client library.
+- Skipped telephony parameters on USB, remote-submix and Bluetooth auxiliary audio modules.
+
+### Device and security
+
+- Moved D2 service control to display configuration.
+- Added SELinux access for the power HAL to thermal and storage resources, and for the QTI init shell to search proc_sched.
+
+### Kernel and diagnostics
+
+- Corrected WLAN per-stream rate statistics. Moved routine IPA wakeups to debug logging, FocalTech informational messages to info, and routine MCA battery and charging messages to info.
+- Added first-stage init diagnostics and improved libmodprobe module-loading diagnostics.
+- Updated telephony handling of unknown physical channel bands and AIDL noinit values.
+
+### Build
+
+- Enabled aconfigd sockets for cp2a and corrected versioned kernel platform paths in Infinity build rules.
+- Declared Soong header cleanup tool dependencies and included Infinity configuration for Infinity products.
+
+### Validation
+
+- Telephony, libaudioflinger and libaudioclient module builds passed during development. Full ROM and kernel builds and device verification of audio switching, combined processing and boot behavior remain pending.
+
 ## 2026-12-21 — Audio and XiaomiParts integration
 
 - Restored LunarisDolby Atmos, AIDL DMS and device DAX tuning while retaining MiSound and Dolby Vision.
@@ -181,6 +210,8 @@ feature has been validated in a released build.
 - Fixed conflicting AAC/A2DP routing that could leave media playing through the phone speaker.
 - Integrated Nahida LunarisDolby and restored the required DAP/DMS components and VINTF declarations.
 - Restored I/O-handle updates for tunneled AIDL audio effects.
+- Removed unsupported 3-channel spatial-audio routes that did not match the stock PAL resource-manager configuration.
+- Enabled A2DP offload and declared AAC-LC for Bluetooth output ports to restore headset routing.
 - Kept the WFD HDCP service alive after clients disconnect to avoid its problematic teardown.
 - Relocated optional Dolby Vision tuning overrides from shared storage to `/vendor/etc/dv`.
 
