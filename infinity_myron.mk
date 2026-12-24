@@ -23,6 +23,7 @@ WITH_GAPPS ?= true
 TARGET_PROVIDES_FACE_UNLOCK_HAL := true
 
 # Inherit some common Lineage stuff.
+TARGET_PROVIDES_WFD := true
 $(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 
 # Android generates ro.infinity.device from the product device name.
